@@ -1,0 +1,9 @@
+# Clínica Veterinária VetCare — Sistema de Gerenciamento (SAEP + Supabase)
+
+Consulte as instruções completas de configuração do **Supabase** (`SUPABASE_URL` + `SUPABASE_KEY`), credenciais e testes em [sistema/README.md](./sistema/README.md) e a documentação técnica em [documentacao.pdf](./documentacao.pdf).
+
+## Entregas Principais
+- `sistema/` — Código-fonte completo (Frontend, Backend Node/Express com `@supabase/supabase-js`, Banco e Configurações)
+- `saep_db.sql` — Script SQL PostgreSQL/Supabase de criação e população das tabelas
+- `der.png` e `der.pdf` — Diagrama Entidade-Relacionamento do banco
+- `documentacao.pdf` — Documentação técnica completa do sistema

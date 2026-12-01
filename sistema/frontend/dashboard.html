@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo | VetCare</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="content-container">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Tutores Cadastrados</div>
+              <div class="stat-value" id="statTutores">-</div>
+            </div>
+            <div class="stat-icon teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Pets Registrados</div>
+              <div class="stat-value" id="statPets">-</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M9 17c0-2 1.5-4 4-4s4 2 4 4c0 1.8-1.5 3-4 3s-4-1.2-4-3z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Total de Agendamentos</div>
+              <div class="stat-value" id="statAgendamentos">-</div>
+            </div>
+            <div class="stat-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Usuários do Sistema</div>
+              <div class="stat-value" id="statUsuarios">-</div>
+            </div>
+            <div class="stat-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="quick-actions-grid">
+          <a href="/tutores.html" class="quick-action-card">
+            <span class="badge badge-teal" style="width:fit-content;">Módulo de Tutores</span>
+            <h3>Gerenciar Tutores</h3>
+            <p>Cadastrar, pesquisar e atualizar dados dos responsáveis com proteção de CPF.</p>
+          </a>
+          <a href="/pets.html" class="quick-action-card">
+            <span class="badge badge-blue" style="width:fit-content;">Módulo de Pets</span>
+            <h3>Gerenciar Pets</h3>
+            <p>Cadastrar e editar animais sempre associados a um tutor responsável.</p>
+          </a>
+          <a href="/agendamentos.html" class="quick-action-card">
+            <span class="badge badge-amber" style="width:fit-content;">Agenda Clínica</span>
+            <h3>Gerenciar Agendamentos</h3>
+            <p>Consultar atendimentos ordenados por data e atualizar datas de consultas.</p>
+          </a>
+          <a href="/usuarios.html" class="quick-action-card">
+            <span class="badge badge-gray" style="width:fit-content;">Controle de Acesso</span>
+            <h3>Gerenciar Usuários</h3>
+            <p>Administrar contas autorizadas com senhas protegidas por bcrypt.</p>
+          </a>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Próximos Agendamentos (do mais próximo para o mais distante)</h2>
+            <a href="/agendamentos.html" class="btn btn-primary btn-sm">Ver Agenda Completa</a>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Pet</th>
+                  <th>Tutor</th>
+                  <th>Telefone</th>
+                  <th>Tipo de Atendimento</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardAgendamentosBody">
+                <tr><td colspan="6" class="empty-state">Carregando agendamentos...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

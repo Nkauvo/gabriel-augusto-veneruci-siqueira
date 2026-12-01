@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Pets | VetCare</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="content-container">
+        <section class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <form id="petSearchForm" class="search-group">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="petSearchInput" placeholder="Pesquisar pet por nome, espécie, raça ou tutor..." />
+                </div>
+                <button type="submit" class="btn btn-primary">Pesquisar</button>
+                <button type="button" class="btn btn-secondary" id="btnClearPetSearch">Limpar</button>
+              </form>
+
+              <button type="button" class="btn btn-primary" id="btnNewPet">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo Pet
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Pets Cadastrados</h2>
+            <span class="badge badge-blue" id="petsCountBadge">0 registros</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pet</th>
+                  <th>Espécie / Raça</th>
+                  <th>Idade</th>
+                  <th>Sexo</th>
+                  <th>Peso</th>
+                  <th>Tutor Responsável</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="petsTableBody">
+                <tr><td colspan="8" class="empty-state">Carregando pets...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro / Edição de Pet -->
+  <div class="modal-backdrop" id="petModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="petModalTitle">Cadastrar Pet</h3>
+        <button type="button" class="modal-close" id="closePetModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="petForm" novalidate>
+        <div class="modal-body">
+          <div id="petFormError" class="alert alert-danger"></div>
+          <input type="hidden" id="petId" />
+          <input type="hidden" id="petTutorId" />
+
+          <div class="form-group full" style="margin-bottom: 16px;">
+            <label>Tutor Responsável <span class="required-mark">*</span></label>
+            <div class="tutor-picker-box">
+              <div class="tutor-search-row">
+                <input
+                  type="text"
+                  id="petTutorSearchInput"
+                  placeholder="Digite o nome, e-mail ou telefone do tutor..."
+                />
+                <button type="button" class="btn btn-primary btn-sm" id="btnSearchTutorForPet">
+                  Pesquisar Tutor
+                </button>
+              </div>
+              <div class="tutor-results-list" id="petTutorResults">
+                <span class="field-hint">Pesquise e selecione um tutor cadastrado para associar ao pet.</span>
+              </div>
+              <div class="selected-tutor-banner" id="selectedTutorBanner" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="petNome">Nome do Animal <span class="required-mark">*</span></label>
+              <input type="text" id="petNome" placeholder="Ex.: Thor" required />
+            </div>
+
+            <div class="form-group">
+              <label for="petEspecie">Espécie <span class="required-mark">*</span></label>
+              <select id="petEspecie" required>
+                <option value="">Selecione...</option>
+                <option value="Cão">Cão</option>
+                <option value="Gato">Gato</option>
+                <option value="Ave">Ave</option>
+                <option value="Roedor">Roedor</option>
+                <option value="Coelho">Coelho</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="petRaca">Raça <span class="required-mark">*</span></label>
+              <input type="text" id="petRaca" placeholder="Ex.: Golden Retriever ou SRD" required />
+            </div>
+
+            <div class="form-group">
+              <label for="petSexo">Sexo <span class="required-mark">*</span></label>
+              <select id="petSexo" required>
+                <option value="">Selecione...</option>
+                <option value="Macho">Macho</option>
+                <option value="Fêmea">Fêmea</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="petIdade">Idade <span class="required-mark">*</span></label>
+              <input type="text" id="petIdade" placeholder="Ex.: 3 anos ou 8 meses" required />
+              <span class="field-hint">Ou informe a data de nascimento ao lado para calcular.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="petNascimento">Data de Nascimento (opcional)</label>
+              <input type="date" id="petNascimento" />
+            </div>
+
+            <div class="form-group">
+              <label for="petPeso">Peso (kg) <span class="required-mark">*</span></label>
+              <input type="number" id="petPeso" step="0.01" min="0.05" placeholder="Ex.: 12.50" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelPetModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="savePetBtn">Salvar Pet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/pets.js"></script>
+</body>
+</html>

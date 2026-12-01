@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Tutores | VetCare</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="content-container">
+        <section class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <form id="tutorSearchForm" class="search-group">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="tutorSearchInput" placeholder="Pesquisar tutor por nome, e-mail ou telefone..." />
+                </div>
+                <button type="submit" class="btn btn-primary" id="btnSearchTutores">Pesquisar</button>
+                <button type="button" class="btn btn-secondary" id="btnClearSearchTutores">Limpar</button>
+              </form>
+
+              <button type="button" class="btn btn-primary" id="btnNewTutor">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo Tutor
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Tutores Cadastrados</h2>
+            <span class="badge badge-teal" id="tutoresCountBadge">0 registros</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome Completo</th>
+                  <th>CPF (LGPD)</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Endereço</th>
+                  <th>Pets</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tutoresTableBody">
+                <tr><td colspan="8" class="empty-state">Carregando tutores...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro / Edição de Tutor -->
+  <div class="modal-backdrop" id="tutorModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="tutorModalTitle">Cadastrar Tutor</h3>
+        <button type="button" class="modal-close" id="closeTutorModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="tutorForm" novalidate>
+        <div class="modal-body">
+          <div id="tutorFormError" class="alert alert-danger"></div>
+          <input type="hidden" id="tutorId" />
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="tutorNome">Nome Completo <span class="required-mark">*</span></label>
+              <input type="text" id="tutorNome" placeholder="Ex.: Mariana Silva Oliveira" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tutorCpf">CPF <span class="required-mark">*</span></label>
+              <input type="text" id="tutorCpf" placeholder="000.000.000-00" maxlength="14" required />
+              <span class="field-hint" id="tutorCpfHint">Armazenado com criptografia AES-256-GCM.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="tutorTelefone">Telefone <span class="required-mark">*</span></label>
+              <input type="tel" id="tutorTelefone" placeholder="(11) 99999-9999" maxlength="15" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="tutorEmail">E-mail <span class="required-mark">*</span></label>
+              <input type="email" id="tutorEmail" placeholder="tutor@email.com" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="tutorEndereco">Endereço Completo <span class="required-mark">*</span></label>
+              <input type="text" id="tutorEndereco" placeholder="Rua, número, bairro, cidade - UF" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTutorModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTutorBtn">Salvar Tutor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/tutores.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Agendamentos | VetCare</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="content-container">
+        <section class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <form id="agSearchForm" class="search-group">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="agSearchInput" placeholder="Pesquisar por tutor, pet, tipo de atendimento..." />
+                </div>
+                <button type="submit" class="btn btn-primary">Pesquisar</button>
+                <button type="button" class="btn btn-secondary" id="btnClearAgSearch">Limpar</button>
+              </form>
+
+              <button type="button" class="btn btn-primary" id="btnNewAgendamento">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo Agendamento
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Consultas Agendadas (ordenadas da mais próxima para a mais distante)</h2>
+            <span class="badge badge-amber" id="agCountBadge">0 agendamentos</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data / Horário</th>
+                  <th>Atendimento</th>
+                  <th>Dados do Pet</th>
+                  <th>Dados do Tutor</th>
+                  <th>Observações</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="agendamentosTableBody">
+                <tr><td colspan="6" class="empty-state">Carregando agendamentos...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Novo Agendamento -->
+  <div class="modal-backdrop" id="agModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="agModalTitle">Novo Agendamento</h3>
+        <button type="button" class="modal-close" id="closeAgModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="agForm" novalidate>
+        <div class="modal-body">
+          <div id="agFormError" class="alert alert-danger"></div>
+          <input type="hidden" id="agTutorId" />
+
+          <div class="form-group full" style="margin-bottom: 16px;">
+            <label>1. Tutor Responsável <span class="required-mark">*</span></label>
+            <div class="tutor-picker-box">
+              <div class="tutor-search-row">
+                <input type="text" id="agTutorSearchInput" placeholder="Pesquisar tutor por nome, e-mail ou telefone..." />
+                <button type="button" class="btn btn-primary btn-sm" id="btnSearchTutorForAg">Pesquisar Tutor</button>
+              </div>
+              <div class="tutor-results-list" id="agTutorResults">
+                <span class="field-hint">Pesquise e selecione o tutor responsável.</span>
+              </div>
+              <div class="selected-tutor-banner" id="agSelectedTutorBanner" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="agPetSelect">2. Pet do Tutor Selecionado <span class="required-mark">*</span></label>
+              <select id="agPetSelect" disabled required>
+                <option value="">Selecione primeiro um tutor...</option>
+              </select>
+              <span class="field-hint" id="agPetHint">Apenas pets pertencentes ao tutor selecionado podem ser escolhidos.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="agData">Data da Consulta <span class="required-mark">*</span></label>
+              <input type="date" id="agData" required />
+            </div>
+
+            <div class="form-group">
+              <label for="agHorario">Horário da Consulta <span class="required-mark">*</span></label>
+              <input type="time" id="agHorario" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="agTipo">Tipo de Atendimento <span class="required-mark">*</span></label>
+              <select id="agTipo" required>
+                <option value="">Selecione o tipo...</option>
+                <option value="Consulta de Rotina">Consulta de Rotina</option>
+                <option value="Vacinação">Vacinação</option>
+                <option value="Retorno Clínico">Retorno Clínico</option>
+                <option value="Exame Laboratorial">Exame Laboratorial</option>
+                <option value="Exame Dermatológico">Exame Dermatológico</option>
+                <option value="Check-up Geriátrico/Preventivo">Check-up Geriátrico/Preventivo</option>
+                <option value="Cirurgia / Procedimento">Cirurgia / Procedimento</option>
+                <option value="Atendimento de Urgência">Atendimento de Urgência</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="agObservacoes">Observações</label>
+              <textarea id="agObservacoes" rows="3" placeholder="Sintomas, orientações prévias, recomendações..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelAgModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveAgBtn">Confirmar Agendamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Atualizar Data do Agendamento (preservando os demais dados) -->
+  <div class="modal-backdrop" id="rescheduleBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Atualizar Data do Agendamento</h3>
+        <button type="button" class="modal-close" id="closeRescheduleModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="rescheduleForm" novalidate>
+        <div class="modal-body">
+          <div id="rescheduleError" class="alert alert-danger"></div>
+          <input type="hidden" id="rescheduleId" />
+
+          <div class="detail-box" style="margin-bottom: 16px;" id="rescheduleSummary"></div>
+
+          <div class="form-group">
+            <label for="rescheduleNewDate">Nova Data da Consulta <span class="required-mark">*</span></label>
+            <input type="date" id="rescheduleNewDate" required />
+            <span class="field-hint">Tutor, pet, horário, tipo e observações serão preservados integralmente.</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelRescheduleModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveRescheduleBtn">Atualizar Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes Completos -->
+  <div class="modal-backdrop" id="detailsBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Detalhes Completos do Agendamento</h3>
+        <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body" id="detailsModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="okDetailsModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/agendamentos.js"></script>
+</body>
+</html>

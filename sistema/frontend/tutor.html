@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal do Tutor | VetCare</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="tutorSidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/>
+            </svg>
+          </span>
+          <div>
+            <h1 style="font-size:1.1rem;">VetCare</h1>
+            <span>Portal do Tutor</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu do Tutor">
+        <button type="button" class="nav-link tutor-nav-btn active" data-section="agendamentos">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Meus Agendamentos</span>
+        </button>
+
+        <button type="button" class="nav-link tutor-nav-btn" data-section="pets">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="7" cy="14" r="2"/><path d="M9 17c0-2 1.5-4 4-4s4 2 4 4c0 1.8-1.5 3-4 3s-4-1.2-4-3z"/></svg>
+          <span>Meus Pets</span>
+        </button>
+
+        <button type="button" class="nav-link tutor-nav-btn" data-section="perfil">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Meus Dados</span>
+        </button>
+
+        <a href="/" class="nav-link">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Página Inicial</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="tutorAvatar">T</div>
+          <div class="user-meta">
+            <strong id="sidebarTutorName">Tutor</strong>
+            <span id="sidebarTutorEmail">-</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger-outline btn-block" id="btnTutorLogout">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sair da Conta
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="tutorSidebarOverlay"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="btnTutorMobileMenu" aria-label="Abrir menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="tutorPageTitle">Área do Tutor</h1>
+            <p id="tutorPageSubtitle">Gerencie seus pets, faça agendamentos e acompanhe suas consultas</p>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <span>Tutor conectado: <strong id="topbarTutorName">-</strong></span>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- Cards de resumo -->
+        <section class="stats-grid tutor-stats-grid">
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Meus Pets</div>
+              <div class="stat-value" id="statMyPets">0</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M9 17c0-2 1.5-4 4-4s4 2 4 4c0 1.8-1.5 3-4 3s-4-1.2-4-3z"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Agendamentos Futuros</div>
+              <div class="stat-value" id="statMyFutureAg">0</div>
+            </div>
+            <div class="stat-icon teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Total de Consultas</div>
+              <div class="stat-value" id="statMyTotalAg">0</div>
+            </div>
+            <div class="stat-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Seção Agendamentos -->
+        <div class="tutor-section active" id="section-agendamentos">
+          <section class="card" style="margin-bottom: 18px;">
+            <div class="card-body">
+              <div class="toolbar">
+                <form id="tutorAgSearchForm" class="search-group">
+                  <div class="search-input-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="tutorAgSearchInput" placeholder="Pesquisar por pet, tipo de atendimento ou observação..." />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Pesquisar</button>
+                  <button type="button" class="btn btn-secondary" id="btnClearTutorAgSearch">Limpar</button>
+                </form>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary" id="btnQuickNewPet">
+                    + Cadastrar Pet
+                  </button>
+                  <button type="button" class="btn btn-primary" id="btnNewTutorAg">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Novo Agendamento
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>Meus Agendamentos (do mais próximo para o mais distante)</h2>
+              <span class="badge badge-amber" id="tutorAgCountBadge">0 agendamentos</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data / Horário</th>
+                    <th>Atendimento</th>
+                    <th>Pet</th>
+                    <th>Observações</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tutorAgTableBody">
+                  <tr><td colspan="5" class="empty-state">Carregando seus agendamentos...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Seção Meus Pets -->
+        <div class="tutor-section" id="section-pets" style="display:none;">
+          <section class="card" style="margin-bottom: 18px;">
+            <div class="card-body">
+              <div class="toolbar">
+                <form id="tutorPetSearchForm" class="search-group">
+                  <div class="search-input-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="tutorPetSearchInput" placeholder="Pesquisar meu pet por nome, espécie ou raça..." />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Pesquisar</button>
+                  <button type="button" class="btn btn-secondary" id="btnClearTutorPetSearch">Limpar</button>
+                </form>
+
+                <button type="button" class="btn btn-primary" id="btnNewTutorPet">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Cadastrar Meu Pet
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>Pets Cadastrados na Minha Conta</h2>
+              <span class="badge badge-blue" id="tutorPetsCountBadge">0 pets</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pet</th>
+                    <th>Espécie / Raça</th>
+                    <th>Idade</th>
+                    <th>Sexo</th>
+                    <th>Peso</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tutorPetsTableBody">
+                  <tr><td colspan="6" class="empty-state">Carregando seus pets...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Seção Meus Dados -->
+        <div class="tutor-section" id="section-perfil" style="display:none;">
+          <section class="card">
+            <div class="card-header">
+              <h2>Meus Dados Cadastrais</h2>
+              <span class="badge badge-teal">Proteção LGPD</span>
+            </div>
+            <div class="card-body">
+              <form id="tutorProfileForm" novalidate>
+                <div id="tutorProfileError" class="alert alert-danger"></div>
+                <div id="tutorProfileSuccess" class="alert alert-success"></div>
+
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="profNome">Nome Completo <span class="required-mark">*</span></label>
+                    <input type="text" id="profNome" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profCpf">CPF (LGPD)</label>
+                    <input type="text" id="profCpf" readonly />
+                    <span class="field-hint">Por segurança (LGPD), o CPF é mascarado e não pode ser alterado.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profEmail">E-mail de Acesso</label>
+                    <input type="email" id="profEmail" readonly />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profTelefone">Telefone / WhatsApp <span class="required-mark">*</span></label>
+                    <input type="tel" id="profTelefone" maxlength="15" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profSenha">Nova Senha (opcional)</label>
+                    <input type="password" id="profSenha" placeholder="Deixe em branco para manter" />
+                    <span class="field-hint">Mínimo 6 caracteres se desejar alterar.</span>
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="profEndereco">Endereço Completo <span class="required-mark">*</span></label>
+                    <input type="text" id="profEndereco" required />
+                  </div>
+                </div>
+
+                <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary" id="saveProfileBtn">Salvar Meus Dados</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Novo Agendamento do Tutor -->
+  <div class="modal-backdrop" id="tutorAgModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Novo Agendamento</h3>
+        <button type="button" class="modal-close" id="closeTutorAgModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="tutorAgForm" novalidate>
+        <div class="modal-body">
+          <div id="tutorAgFormError" class="alert alert-danger"></div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="tutorAgPetSelect">Selecione o Pet <span class="required-mark">*</span></label>
+              <select id="tutorAgPetSelect" required>
+                <option value="">Carregando seus pets...</option>
+              </select>
+              <span class="field-hint" id="tutorAgPetHint">
+                Ainda não cadastrou o pet?
+                <button type="button" id="inlineAddPetLink" class="inline-link-btn">Cadastrar pet agora</button>
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="tutorAgData">Data da Consulta <span class="required-mark">*</span></label>
+              <input type="date" id="tutorAgData" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tutorAgHorario">Horário Preferido <span class="required-mark">*</span></label>
+              <input type="time" id="tutorAgHorario" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="tutorAgTipo">Tipo de Atendimento <span class="required-mark">*</span></label>
+              <select id="tutorAgTipo" required>
+                <option value="">Selecione o tipo...</option>
+                <option value="Consulta de Rotina">Consulta de Rotina</option>
+                <option value="Vacinação">Vacinação</option>
+                <option value="Retorno Clínico">Retorno Clínico</option>
+                <option value="Exame Laboratorial">Exame Laboratorial</option>
+                <option value="Exame Dermatológico">Exame Dermatológico</option>
+                <option value="Check-up Geriátrico/Preventivo">Check-up Geriátrico/Preventivo</option>
+                <option value="Cirurgia / Procedimento">Cirurgia / Procedimento</option>
+                <option value="Atendimento de Urgência">Atendimento de Urgência</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="tutorAgObservacoes">Observações / Sintomas</label>
+              <textarea id="tutorAgObservacoes" rows="3" placeholder="Descreva sintomas, dúvidas ou orientações importantes..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTutorAgModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTutorAgBtn">Confirmar Agendamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Reagendar Data -->
+  <div class="modal-backdrop" id="tutorRescheduleBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Reagendar Data da Consulta</h3>
+        <button type="button" class="modal-close" id="closeTutorRescheduleModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="tutorRescheduleForm" novalidate>
+        <div class="modal-body">
+          <div id="tutorRescheduleError" class="alert alert-danger"></div>
+          <input type="hidden" id="tutorRescheduleId" />
+          <div class="detail-box" style="margin-bottom: 16px;" id="tutorRescheduleSummary"></div>
+
+          <div class="form-group">
+            <label for="tutorRescheduleDate">Nova Data da Consulta <span class="required-mark">*</span></label>
+            <input type="date" id="tutorRescheduleDate" required />
+            <span class="field-hint">Pet, horário, tipo de atendimento e observações serão mantidos.</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTutorRescheduleModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTutorRescheduleBtn">Atualizar Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes do Agendamento -->
+  <div class="modal-backdrop" id="tutorDetailsBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Detalhes do Agendamento</h3>
+        <button type="button" class="modal-close" id="closeTutorDetailsModal" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body" id="tutorDetailsBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="okTutorDetailsModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro / Edição de Pet do Tutor -->
+  <div class="modal-backdrop" id="tutorPetModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="tutorPetModalTitle">Cadastrar Meu Pet</h3>
+        <button type="button" class="modal-close" id="closeTutorPetModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="tutorPetForm" novalidate>
+        <div class="modal-body">
+          <div id="tutorPetFormError" class="alert alert-danger"></div>
+          <input type="hidden" id="tutorPetId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tPetNome">Nome do Pet <span class="required-mark">*</span></label>
+              <input type="text" id="tPetNome" placeholder="Ex.: Thor" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tPetEspecie">Espécie <span class="required-mark">*</span></label>
+              <select id="tPetEspecie" required>
+                <option value="">Selecione...</option>
+                <option value="Cão">Cão</option>
+                <option value="Gato">Gato</option>
+                <option value="Ave">Ave</option>
+                <option value="Roedor">Roedor</option>
+                <option value="Coelho">Coelho</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tPetRaca">Raça <span class="required-mark">*</span></label>
+              <input type="text" id="tPetRaca" placeholder="Ex.: Golden Retriever ou SRD" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tPetSexo">Sexo <span class="required-mark">*</span></label>
+              <select id="tPetSexo" required>
+                <option value="">Selecione...</option>
+                <option value="Macho">Macho</option>
+                <option value="Fêmea">Fêmea</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tPetIdade">Idade <span class="required-mark">*</span></label>
+              <input type="text" id="tPetIdade" placeholder="Ex.: 3 anos ou 8 meses" required />
+              <span class="field-hint">Ou selecione a data de nascimento ao lado.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="tPetNascimento">Data de Nascimento (opcional)</label>
+              <input type="date" id="tPetNascimento" />
+            </div>
+
+            <div class="form-group">
+              <label for="tPetPeso">Peso (kg) <span class="required-mark">*</span></label>
+              <input type="number" id="tPetPeso" step="0.01" min="0.05" placeholder="Ex.: 12.50" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTutorPetModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTutorPetBtn">Salvar Pet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/tutor.js"></script>
+</body>
+</html>

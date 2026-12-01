@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare - Clínica Veterinária | Portal do Tutor</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="home-body">
+  <header class="home-navbar">
+    <div class="home-container home-navbar-inner">
+      <a href="/" class="home-brand">
+        <span class="home-brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/>
+          </svg>
+        </span>
+        <div>
+          <strong>VetCare</strong>
+          <span>Clínica Veterinária</span>
+        </div>
+      </a>
+
+      <nav class="home-nav-links" aria-label="Navegação inicial">
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#acesso-tutor">Portal do Tutor</a>
+      </nav>
+
+      <div class="home-nav-actions" id="homeNavActions">
+        <button type="button" class="btn btn-secondary btn-sm" id="navLoginBtn">Entrar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="navRegisterBtn">Criar Conta</button>
+        <a href="/login.html" class="home-staff-link">Área da Clínica</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="home-container home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="home-pill">Agendamento Online para Tutores</span>
+          <h1>Cuidado veterinário completo para quem faz parte da sua família.</h1>
+          <p>
+            Crie sua conta de tutor em instantes, cadastre os seus pets e faça agendamentos de consultas,
+            vacinação, exames e retornos com acompanhamento direto pela nossa plataforma.
+          </p>
+
+          <div class="home-hero-cta">
+            <button type="button" class="btn btn-primary" id="heroRegisterBtn">
+              Criar Conta de Tutor
+            </button>
+            <button type="button" class="btn btn-secondary" id="heroLoginBtn">
+              Já tenho conta
+            </button>
+          </div>
+
+          <ul class="home-trust-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Agendamento rápido de consultas e vacinas</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Gerencie todos os seus pets em um só lugar</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Proteção de CPF com criptografia AES-256-GCM (LGPD)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="home-auth-card" id="acesso-tutor">
+          <div id="loggedInTutorBox" style="display: none;">
+            <div class="home-logged-box">
+              <span class="badge badge-teal">Sessão Ativa</span>
+              <h2 id="loggedTutorGreeting">Olá, Tutor!</h2>
+              <p>Você já está conectado à sua conta. Acesse sua área para cadastrar pets e gerenciar agendamentos.</p>
+              <div class="home-logged-actions">
+                <a href="/tutor.html" class="btn btn-primary btn-block">Acessar Minha Área do Tutor</a>
+                <button type="button" class="btn btn-secondary btn-block" id="homeTutorLogoutBtn">Sair da Conta</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tutorAuthBox">
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab active" id="tabRegister" role="tab" aria-selected="true">
+                Criar Conta
+              </button>
+              <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false">
+                Entrar
+              </button>
+            </div>
+
+            <!-- Formulário Criar Conta -->
+            <form id="tutorRegisterForm" novalidate>
+              <div id="registerError" class="alert alert-danger" role="alert"></div>
+
+              <div class="form-grid home-form-grid">
+                <div class="form-group full">
+                  <label for="regNome">Nome Completo <span class="required-mark">*</span></label>
+                  <input type="text" id="regNome" placeholder="Ex.: Mariana Silva Oliveira" autocomplete="name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="regCpf">CPF <span class="required-mark">*</span></label>
+                  <input type="text" id="regCpf" placeholder="000.000.000-00" maxlength="14" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="regTelefone">Telefone / WhatsApp <span class="required-mark">*</span></label>
+                  <input type="tel" id="regTelefone" placeholder="(11) 99999-9999" maxlength="15" required />
+                </div>
+
+                <div class="form-group full">
+                  <label for="regEmail">E-mail <span class="required-mark">*</span></label>
+                  <input type="email" id="regEmail" placeholder="seuemail@exemplo.com" autocomplete="email" required />
+                </div>
+
+                <div class="form-group full">
+                  <label for="regEndereco">Endereço Completo <span class="required-mark">*</span></label>
+                  <input type="text" id="regEndereco" placeholder="Rua, número, bairro, cidade - UF" autocomplete="street-address" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="regSenha">Senha <span class="required-mark">*</span></label>
+                  <div class="password-wrap">
+                    <input type="password" id="regSenha" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required />
+                    <button type="button" class="toggle-password-btn" data-toggle-target="regSenha" aria-label="Mostrar ou ocultar senha">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="regSenhaConfirm">Confirmar Senha <span class="required-mark">*</span></label>
+                  <div class="password-wrap">
+                    <input type="password" id="regSenhaConfirm" placeholder="Repita a senha" autocomplete="new-password" required />
+                    <button type="button" class="toggle-password-btn" data-toggle-target="regSenhaConfirm" aria-label="Mostrar ou ocultar senha">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="field-hint" style="margin: 10px 0 14px;">
+                Seus dados pessoais e CPF são armazenados de forma criptografada conforme a LGPD.
+              </p>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btnTutorRegister">
+                Criar Conta e Acessar
+              </button>
+            </form>
+
+            <!-- Formulário Login Tutor -->
+            <form id="tutorLoginForm" style="display: none;" novalidate>
+              <div id="tutorLoginError" class="alert alert-danger" role="alert"></div>
+
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label for="tutorLoginEmail">E-mail cadastrado <span class="required-mark">*</span></label>
+                <input type="email" id="tutorLoginEmail" placeholder="seuemail@exemplo.com" autocomplete="email" required />
+              </div>
+
+              <div class="form-group" style="margin-bottom: 18px;">
+                <label for="tutorLoginSenha">Senha <span class="required-mark">*</span></label>
+                <div class="password-wrap">
+                  <input type="password" id="tutorLoginSenha" placeholder="Digite sua senha" autocomplete="current-password" required />
+                  <button type="button" class="toggle-password-btn" data-toggle-target="tutorLoginSenha" aria-label="Mostrar ou ocultar senha">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btnTutorLogin">
+                Entrar no Portal do Tutor
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="servicos">
+      <div class="home-container">
+        <div class="home-section-head">
+          <span class="badge badge-teal">Especialidades</span>
+          <h2>Serviços disponíveis para agendamento online</h2>
+          <p>Escolha o atendimento ideal para o seu cão, gato ou pet exótico no momento de agendar.</p>
+        </div>
+
+        <div class="home-cards-grid">
+          <article class="home-feature-card">
+            <div class="stat-icon teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Consultas de Rotina</h3>
+            <p>Avaliação clínica completa, acompanhamento de peso, nutrição e orientação preventiva.</p>
+          </article>
+
+          <article class="home-feature-card">
+            <div class="stat-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 3L5 17"/><path d="M16 2l6 6"/><path d="M2 22l4-4"/><path d="M11 7l6 6"/></svg>
+            </div>
+            <h3>Vacinação</h3>
+            <p>Protocolos de imunização anuais e reforços (V8/V10, antirrábica e vacinas específicas).</p>
+          </article>
+
+          <article class="home-feature-card">
+            <div class="stat-icon amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Exames & Check-up</h3>
+            <p>Exames laboratoriais, dermatológicos e check-ups geriátricos com acompanhamento ágil.</p>
+          </article>
+
+          <article class="home-feature-card">
+            <div class="stat-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Retornos & Urgências</h3>
+            <p>Agende retornos clínicos, procedimentos cirúrgicos programados ou atendimentos prioritários.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section-alt" id="como-funciona">
+      <div class="home-container">
+        <div class="home-section-head">
+          <span class="badge badge-blue">Simples e Rápido</span>
+          <h2>Como fazer seu agendamento</h2>
+          <p>Em apenas 3 passos você garante o atendimento do seu pet na VetCare.</p>
+        </div>
+
+        <div class="home-steps-grid">
+          <div class="home-step-card">
+            <span class="home-step-num">1</span>
+            <h3>Crie sua conta de tutor</h3>
+            <p>Preencha seu cadastro no formulário acima com seus dados de contato e uma senha segura.</p>
+          </div>
+          <div class="home-step-card">
+            <span class="home-step-num">2</span>
+            <h3>Cadastre seus pets</h3>
+            <p>Informe nome, espécie, raça, idade, sexo e peso de cada animal vinculado à sua conta.</p>
+          </div>
+          <div class="home-step-card">
+            <span class="home-step-num">3</span>
+            <h3>Agende e gerencie</h3>
+            <p>Escolha o pet, data, horário e tipo de atendimento. Você também pode reagendar ou cancelar quando precisar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-container home-footer-inner">
+      <div>
+        <strong>VetCare - Clínica Veterinária</strong>
+        <p>Gestão clínica e agendamento online com segurança LGPD, hash bcrypt e criptografia AES-256-GCM.</p>
+      </div>
+      <div class="home-footer-links">
+        <a href="#acesso-tutor">Portal do Tutor</a>
+        <a href="/login.html">Acesso da Equipe Clínica</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
