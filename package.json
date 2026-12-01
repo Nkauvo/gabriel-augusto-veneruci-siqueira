@@ -1,0 +1,23 @@
+{
+  "name": "clinica-veterinaria-vetcare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de Gerenciamento para Clínica Veterinária (VetCare) com Supabase",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node sistema/backend/server.js",
+    "dev": "node --watch sistema/backend/server.js",
+    "test": "npm --prefix sistema/backend test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -18,6 +18,7 @@ const agendamentosRoutes = require('./routes/agendamentosRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const frontendDir = path.resolve(__dirname, '../../frontend');
 
 app.use(

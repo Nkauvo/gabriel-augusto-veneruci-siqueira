@@ -1,20 +1,11 @@
 const crypto = require('crypto');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const supabase = require('../config/db');
 const config = require('../config/env');
 const { sanitizeText } = require('../utils/validators');
 const { revokeToken } = require('../middlewares/authMiddleware');
-
-function getCookieOptions() {
-  return {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: config.nodeEnv === 'production',
-    maxAge: 8 * 60 * 60 * 1000,
-    path: '/'
-  };
-}
+const { getAuthCookieOptions, getClearCookieOptions } = require('../utils/cookies');
 
 async function login(req, res, next) {
   try {
@@ -83,7 +74,7 @@ async function login(req, res, next) {
       { expiresIn: config.jwt.expiresIn }
     );
 
-    res.cookie('vetcare_token', token, getCookieOptions());
+    res.cookie('vetcare_token', token, getAuthCookieOptions(req));
 
     return res.json({
       mensagem: 'Login realizado com sucesso.',
@@ -102,7 +93,7 @@ async function logout(req, res) {
   if (req.tokenPayload && req.tokenPayload.jti) {
     revokeToken(req.tokenPayload.jti, req.tokenPayload.exp);
   }
-  res.clearCookie('vetcare_token', { path: '/' });
+  res.clearCookie('vetcare_token', getClearCookieOptions(req));
   return res.json({ mensagem: 'Sessão encerrada com sucesso.' });
 }
 

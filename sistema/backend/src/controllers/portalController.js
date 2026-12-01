@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const supabase = require('../config/db');
 const config = require('../config/env');
@@ -14,6 +14,7 @@ const {
   sanitizeText
 } = require('../utils/validators');
 const { revokeToken } = require('../middlewares/authMiddleware');
+const { getAuthCookieOptions, getClearCookieOptions } = require('../utils/cookies');
 
 const BCRYPT_ROUNDS = 10;
 
@@ -23,17 +24,7 @@ const FULL_APPOINTMENT_SELECT = `
   pets!fk_agendamentos_pet (id, nome, especie, raca, idade, sexo, peso)
 `;
 
-function getTutorCookieOptions() {
-  return {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: config.nodeEnv === 'production',
-    maxAge: 8 * 60 * 60 * 1000,
-    path: '/'
-  };
-}
-
-function issueTutorToken(res, tutor, usuarioId) {
+function issueTutorToken(req, res, tutor, usuarioId) {
   const jti = crypto.randomUUID();
   const token = jwt.sign(
     {
@@ -47,7 +38,7 @@ function issueTutorToken(res, tutor, usuarioId) {
     config.jwt.secret,
     { expiresIn: config.jwt.expiresIn }
   );
-  res.cookie('vetcare_tutor_token', token, getTutorCookieOptions());
+  res.cookie('vetcare_tutor_token', token, getAuthCookieOptions(req));
 }
 
 function formatTutorPublic(row) {
@@ -221,7 +212,7 @@ async function register(req, res, next) {
 
       if (insUsrErr) return next(insUsrErr);
 
-      issueTutorToken(res, tutorRecord, createdUser.id);
+      issueTutorToken(req, res, tutorRecord, createdUser.id);
       return res.status(201).json({
         mensagem: 'Conta ativada com sucesso! Bem-vindo(a) ao Portal do Tutor.',
         tutor: formatTutorPublic(tutorRecord)
@@ -260,7 +251,7 @@ async function register(req, res, next) {
       return next(insUsrErr);
     }
 
-    issueTutorToken(res, createdTutor, createdUser.id);
+    issueTutorToken(req, res, createdTutor, createdUser.id);
     return res.status(201).json({
       mensagem: 'Conta criada com sucesso! Bem-vindo(a) ao Portal do Tutor.',
       tutor: formatTutorPublic(createdTutor)
@@ -300,7 +291,7 @@ async function login(req, res, next) {
       return res.status(401).json({ erro: 'E-mail ou senha inválidos.' });
     }
 
-    issueTutorToken(res, tutor, usuario.id);
+    issueTutorToken(req, res, tutor, usuario.id);
     return res.json({
       mensagem: 'Login realizado com sucesso.',
       tutor: formatTutorPublic(tutor)
@@ -314,7 +305,7 @@ async function logout(req, res) {
   if (req.tutorTokenPayload && req.tutorTokenPayload.jti) {
     revokeToken(req.tutorTokenPayload.jti, req.tutorTokenPayload.exp);
   }
-  res.clearCookie('vetcare_tutor_token', { path: '/' });
+  res.clearCookie('vetcare_tutor_token', getClearCookieOptions(req));
   return res.json({ mensagem: 'Sessão encerrada com sucesso.' });
 }
 
