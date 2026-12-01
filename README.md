@@ -16,3 +16,6 @@ Para acessar o painel administrativo da clínica, entre pela rota `/login.html` 
 | `Administrador VetCare` | `admin@vetcare.com.br` | `VetAdmin@2026` |
 
 > Também é possível entrar informando o **e-mail** ou o **nome do usuário** no campo de login administrativo. Na página inicial (`/`), os tutores podem criar uma conta própria e fazer agendamentos pelo **Portal do Tutor**.
+
+##VERCEL: 
+https://gabriel-augusto-veneruci-siqueira.vercel.app/
