@@ -41,11 +41,11 @@ cd sistema/backend
 npm install
 npm start
 ```
-Acesse no navegador: **http://localhost:3000**
+Acesse no navegador: **http://localhost:3000** (página inicial / Portal do Tutor) ou **http://localhost:3000/login.html** (área administrativa da clínica).
 
 ---
 
-## Credenciais Iniciais de Demonstração
+## Credenciais Iniciais de Demonstração (Área Administrativa — `/login.html`)
 
 | Nome (Usuário) | E-mail | Senha |
 |---|---|---|
